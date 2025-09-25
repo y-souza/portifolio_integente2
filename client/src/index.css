@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* AutoFlow Dark Theme Colors */
+  --background: hsl(255, 15%, 6%);
+  --foreground: hsl(270, 25%, 90%);
+  --card: hsl(255, 20%, 12%);
+  --card-foreground: hsl(270, 25%, 90%);
+  --popover: hsl(255, 20%, 12%);
+  --popover-foreground: hsl(270, 25%, 90%);
+  --primary: hsl(258, 78%, 67%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(255, 15%, 18%);
+  --secondary-foreground: hsl(270, 25%, 90%);
+  --muted: hsl(255, 15%, 18%);
+  --muted-foreground: hsl(270, 15%, 65%);
+  --accent: hsl(265, 71%, 75%);
+  --accent-foreground: hsl(255, 15%, 6%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(258, 78%, 67%, 0.2);
+  --input: hsl(255, 20%, 12%);
+  --ring: hsl(258, 78%, 67%);
+  --radius: 12px;
+  
+  /* Custom gradients for agents */
+  --gradient-dental: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-aesthetic: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-gym: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-therapy: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --gradient-realestate: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  --gradient-financial: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+  
+  /* Animation variables */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Animated Background */
+  .bg-animation {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background: linear-gradient(270deg, hsl(255, 15%, 6%), hsl(255, 20%, 12%), hsl(255, 25%, 18%));
+    background-size: 600% 600%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  /* Particles */
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.3;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: float 20s infinite linear;
+  }
+
+  /* Agent card hover effects */
+  .agent-card {
+    transition: all 0.3s ease;
+  }
+
+  .agent-card:hover {
+    transform: translateY(-5px) scale(1.02);
+  }
+
+  /* Gradient borders for agent cards */
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    opacity: 0.8;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .gradient-border-dental::before {
+    background: var(--gradient-dental);
+  }
+  
+  .gradient-border-aesthetic::before {
+    background: var(--gradient-aesthetic);
+  }
+  
+  .gradient-border-gym::before {
+    background: var(--gradient-gym);
+  }
+  
+  .gradient-border-therapy::before {
+    background: var(--gradient-therapy);
+  }
+  
+  .gradient-border-realestate::before {
+    background: var(--gradient-realestate);
+  }
+  
+  .gradient-border-financial::before {
+    background: var(--gradient-financial);
+  }
+
+  /* Chat input animations */
+  .chat-input:focus {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(100vh) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.4; }
+    to {
+      transform: translateY(-100vh) translateX(100px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 20px rgba(139, 92, 246, 0.5); }
+    to { text-shadow: 0 0 30px rgba(192, 132, 252, 0.8), 0 0 40px rgba(139, 92, 246, 0.6); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.5); }
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(10px); }
+    60% { transform: translateY(5px); }
+  }
+
+  @keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes typing {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+  }
+
+  .logo-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .slide-in {
+    animation: slideIn 0.8s ease-out;
+  }
+
+  .slide-in-delayed {
+    animation: slideIn 0.8s ease-out 0.2s both;
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out both;
+  }
+
+  .float-icon {
+    animation: floatIcon 3s ease-in-out infinite;
+  }
+
+  .bounce-arrow {
+    animation: bounce 2s infinite;
+  }
+
+  .status-pulse {
+    animation: pulse 2s infinite;
+  }
+
+  .typing-indicator {
+    animation: typing 1.4s infinite;
+  }
+}
