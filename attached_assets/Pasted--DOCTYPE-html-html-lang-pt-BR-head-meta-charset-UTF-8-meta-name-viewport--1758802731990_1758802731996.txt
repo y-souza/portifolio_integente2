@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoFlow - Agentes IA Especializados</title>
+    <meta name="description" content="AutoFlow - Plataforma de agentes IA para automação empresarial">
+    <meta name="keywords" content="IA, automação, chatbot, inteligência artificial, AutoFlow">
+    <meta property="og:title" content="AutoFlow - Agentes IA Especializados">
+    <meta property="og:description" content="6 agentes IA prontos para revolucionar seu negócio">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B5CF6;
+            --primary-dark: #6D28D9;
+            --primary-light: #A78BFA;
+            --bg-dark: #0F0817;
+            --bg-card: #1A0F2E;
+            --text-light: #E9D5FF;
+            --white: #FFFFFF;
+            --accent: #C084FC;
+            --success: #10B981;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-6: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(270deg, #0F0817, #1A0F2E, #2D1B4E);
+            background-size: 600% 600%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+        }
+
+        /* Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.3;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            to {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            background: rgba(15, 8, 23, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(139, 92, 246, 0.5); }
+            to { text-shadow: 0 0 30px rgba(192, 132, 252, 0.8), 0 0 40px rgba(139, 92, 246, 0.6); }
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--white), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            animation: slideIn 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-arrow {
+            display: inline-block;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            font-size: 2rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(10px); }
+            60% { transform: translateY(5px); }
+        }
+
+        /* Agents Grid */
+        .agents-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .agent-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out both;
+            cursor: pointer;
+        }
+
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+            opacity: 0.8;
+        }
+
+        .agent-card:nth-child(1) { --gradient: var(--gradient-1); animation-delay: 0.1s; }
+        .agent-card:nth-child(2) { --gradient: var(--gradient-2); animation-delay: 0.2s; }
+        .agent-card:nth-child(3) { --gradient: var(--gradient-3); animation-delay: 0.3s; }
+        .agent-card:nth-child(4) { --gradient: var(--gradient-4); animation-delay: 0.4s; }
+        .agent-card:nth-child(5) { --gradient: var(--gradient-5); animation-delay: 0.5s; }
+        .agent-card:nth-child(6) { --gradient: var(--gradient-6); animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .agent-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+            border-color: var(--primary);
+        }
+
+        .agent-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 15px;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .agent-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.5); }
+        }
+
+        .agent-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .agent-description {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .chat-button {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: 10px;
+            color: var(--white);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .chat-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .chat-container {
+            width: 90%;
+            max-width: 800px;
+            height: 80vh;
+            background: rgba(26, 15, 46, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.4s ease;
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            background: rgba(139, 92, 246, 0.1);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-agent-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-agent-avatar {
+            width: 50px;
+            height: 50px;
+            background: rgba(139, 92, 246, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .close-button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-button:hover {
+            background: rgba(139, 92, 246, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 1rem;
+            border-radius: 15px;
+            animation: messageFadeIn 0.3s ease;
+        }
+
+        @keyframes messageFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .message.bot {
+            background: rgba(139, 92, 246, 0.1);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            align-self: flex-end;
+            color: var(--white);
+            border-bottom-right-radius: 5px;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            padding: 1rem;
+        }
+
+        .typing-indicator.active {
+            display: flex;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        .chat-input-container {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 10px;
+            color: var(--white);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+            background: rgba(139, 92, 246, 0.15);
+        }
+
+        .send-button {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: 10px;
+            color: var(--white);
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .send-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            opacity: 0.7;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .agents-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .chat-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            .message {
+                max-width: 85%;
+            }
+        }
+
+        /* Loading Spinner */
+        .loader {
+            border: 3px solid rgba(139, 92, 246, 0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+
+        .loader.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <!-- Particles -->
+    <div id="particles"></div>
+    
+    <header>
+        <div class="logo">AutoFlow</div>
+    </header>
+
+    <section class="hero">
+        <h1>Bem-vindo ao AutoFlow</h1>
+        <p>Potencialize seu negócio com nossa suíte de agentes IA especializados</p>
+        <div class="cta-arrow" onclick="scrollToAgents()">↓</div>
+    </section>
+
+    <section id="agents" class="agents-container">
+        <!-- Marketing Agent -->
+        <div class="agent-card" data-agent-id="marketing" data-agent-name="MarketPro AI">
+            <div class="agent-status">
+                <span class="status-dot"></span>
+                <span>Online</span>
+            </div>
+            <div class="agent-icon">🚀</div>
+            <h3 class="agent-name">MarketPro AI</h3>
+            <p class="agent-description">Especialista em estratégias de marketing digital, SEO e campanhas publicitárias</p>
+            <button class="chat-button" onclick="openChat('marketing', 'MarketPro AI', '🚀')">
+                Iniciar Conversa
+            </button>
+        </div>
+
+        <!-- Support Agent -->
+        <div class="agent-card" data-agent-id="suporte" data-agent-name="SupportBot Plus">
+            <div class="agent-status">
+                <span class="status-dot"></span>
+                <span>Online</span>
+            </div>
+            <div class="agent-icon">💬</div>
+            <h3 class="agent-name">SupportBot Plus</h3>
+            <p class="agent-description">Assistente 24/7 para atendimento ao cliente e resolução de problemas</p>
+            <button class="chat-button" onclick="openChat('suporte', 'SupportBot Plus', '💬')">
+                Iniciar Conversa
+            </button>
+        </div>
+
+        <!-- Analytics Agent -->
+        <div class="agent-card" data-agent-id="analytics" data-agent-name="DataMind Analytics">
+            <div class="agent-status">
+                <span class="status-dot"></span>
+                <span>Online</span>
+            </div>
+            <div class="agent-icon">📊</div>
+            <h3 class="agent-name">DataMind Analytics</h3>
+            <p class="agent-description">Analista de dados com insights profundos e visualizações inteligentes</p>
+            <button class="chat-button" onclick="openChat('analytics', 'DataMind Analytics', '📊')">
+                Iniciar Conversa
+            </button>
+        </div>
+
+        <!-- HR Agent -->
+        <div class="agent-card" data-agent-id="rh" data-agent-name="HR Assistant Pro">
+            <div class="agent-status">
+                <span class="status-dot"></span>
+                <span>Online</span>
+            </div>
+            <div class="agent-icon">👥</div>
+            <h3 class="agent-name">HR Assistant Pro</h3>
+            <p class="agent-description">Gestão de talentos, recrutamento e desenvolvimento organizacional</p>
+            <button class="chat-button" onclick="openChat('rh', 'HR Assistant Pro', '👥')">
+                Iniciar Conversa
+            </button>
+        </div>
+
+        <!-- Finance Agent -->
+        <div class="agent-card" data-agent-id="financeiro" data-agent-name="FinanceBot Expert">
+            <div class="agent-status">
+                <span class="status-dot"></span>
+                <span>Online</span>
+            </div>
+            <div class="agent-icon">💰</div>
+            <h3 class="agent-name">FinanceBot Expert</h3>
+            <p class="agent-description">Consultoria financeira, análise de investimentos e gestão orçamentária</p>
+            <button class="chat-button" onclick="openChat('financeiro', 'FinanceBot Expert', '💰')">
+                Iniciar Conversa
+            </button>
+        </div>
+
+        <!-- Development Agent -->
+        <div class="agent-card" data-agent-id="desenvolvimento" data-agent-name="CodeAssist AI">
+            <div class="agent-status">
+                <span class="status-dot"></span>
+                <span>Online</span>
+            </div>
+            <div class="agent-icon">💻</div>
+            <h3 class="agent-name">CodeAssist AI</h3>
+            <p class="agent-description">Assistente de programação, debug e arquitetura de software</p>
+            <button class="chat-button" onclick="openChat('desenvolvimento', 'CodeAssist AI', '💻')">
+                Iniciar Conversa
+            </button>
+        </div>
+    </section>
+
+    <!-- Chat Modal -->
+    <div id="chatModal" class="modal">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="chat-agent-info">
+                    <div class="chat-agent-avatar" id="agentAvatar">🤖</div>
+                    <div>
+                        <h3 id="agentName">Agent Name</h3>
+                        <small style="opacity: 0.7">Agente IA Especializado</small>
+                    </div>
+                </div>
+                <button class="close-button" onclick="closeChat()">✕</button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be added here -->
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+            
+            <div class="chat-input-container">
+                <input 
+                    type="text" 
+                    class="chat-input" 
+                    id="messageInput" 
+                    placeholder="Digite sua mensagem..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="send-button" id="sendButton" onclick="sendMessage()">
+                    Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 AutoFlow - Transformando negócios com IA</p>
+    </footer>
+
+    <script>
+        // Configuration
+        const WEBHOOK_URL = 'https://n8n-n8n.hhqray.easypanel.host/webhook/site';
+        
+        // State
+        let currentAgent = null;
+        let sessionId = generateUUID();
+        let messageHistory = {};
+
+        // Welcome messages for each agent
+        const welcomeMessages = {
+            marketing: "Olá! Pronto para turbinar suas estratégias de marketing? 🚀",
+            suporte: "Oi! Como posso ajudar você hoje? 😊",
+            analytics: "Bem-vindo! Vamos transformar seus dados em insights valiosos 📊",
+            rh: "Olá! Estou aqui para otimizar sua gestão de pessoas 👥",
+            financeiro: "Saudações! Vamos cuidar das suas finanças com inteligência 💰",
+            desenvolvimento: "Hello World! Em que posso ajudar com seu código hoje? 💻"
+        };
+
+        // Generate UUID for session
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0;
+                const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 10 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = Math.random() * 20 + 20 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Scroll to agents section
+        function scrollToAgents() {
+            document.getElementById('agents').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Open chat modal
+        function openChat(agentId, agentName, agentIcon) {
+            currentAgent = { id: agentId, name: agentName, icon: agentIcon };
+            
+            // Update modal info
+            document.getElementById('agentName').textContent = agentName;
+            document.getElementById('agentAvatar').textContent = agentIcon;
+            
+            // Clear previous messages
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.innerHTML = '';
+            
+            // Load message history or show welcome message
+            if (messageHistory[agentId]) {
+                messageHistory[agentId].forEach(msg => {
+                    addMessageToChat(msg.content, msg.type);
+                });
+            } else {
+                addMessageToChat(welcomeMessages[agentId], 'bot');
+                messageHistory[agentId] = [{ content: welcomeMessages[agentId], type: 'bot' }];
+            }
+            
+            // Show modal
+            document.getElementById('chatModal').classList.add('active');
+            document.getElementById('messageInput').focus();
+        }
+
+        // Close chat modal
+        function closeChat() {
+            document.getElementById('chatModal').classList.remove('active');
+            currentAgent = null;
+        }
+
+        // Add message to chat
+        function addMessageToChat(content, type) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = content;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Save to history
+            if (currentAgent) {
+                if (!messageHistory[currentAgent.id]) {
+                    messageHistory[currentAgent.id] = [];
+                }
+                messageHistory[currentAgent.id].push({ content, type });
+            }
+        }
+
+        // Show typing indicator
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').classList.add('active');
+        }
+
+        // Hide typing indicator
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').classList.remove('active');
+        }
+
+        // Send message
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message || !currentAgent) return;
+            
+            // Add user message
+            addMessageToChat(message, 'user');
+            
+            // Clear input
+            input.value = '';
+            
+            // Disable send button
+            document.getElementById('sendButton').disabled = true;
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            try {
+                // Send to webhook
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        agentId: currentAgent.id,
+                        agentName: currentAgent.name,
+                        message: message,
+                        timestamp: new Date().toISOString(),
+                        sessionId: sessionId,
+                        userInfo: {
+                            platform: 'web',
+                            browser: navigator.userAgent,
+                            language: navigator.language || 'pt-BR'
+                        }
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                
+                const data = await response.json();
+                
+                // Hide typing indicator
+                hideTypingIndicator();
+                
+                // Add bot response
+                addMessageToChat(data.response || 'Desculpe, houve um erro ao processar sua mensagem.', 'bot');
+                
+            } catch (error) {
+                console.error('Error:', error);
+                hideTypingIndicator();
+                addMessageToChat('Desculpe, houve um erro ao conectar com o servidor. Por favor, tente novamente.', 'bot');
+            } finally {
+                // Re-enable send button
+                document.getElementById('sendButton').disabled = false;
+                input.focus();
+            }
+        }
+
+        // Handle keyboard events
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && document.getElementById('chatModal').classList.contains('active')) {
+                closeChat();
+            }
+        });
+
+        // Close modal on background click
+        document.getElementById('chatModal').addEventListener('click', (event) => {
+            if (event.target === document.getElementById('chatModal')) {
+                closeChat();
+            }
+        });
+
+        // Save to localStorage
+        window.addEventListener('beforeunload', () => {
+            localStorage.setItem('autoflow_chat_history', JSON.stringify(messageHistory));
+            localStorage.setItem('autoflow_session_id', sessionId);
+        });
+
+        // Load from localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedHistory = localStorage.getItem('autoflow_chat_history');
+            const savedSessionId = localStorage.getItem('autoflow_session_id');
+            
+            if (savedHistory) {
+                try {
+                    messageHistory = JSON.parse(savedHistory);
+                } catch (e) {
+                    console.error('Error loading chat history:', e);
+                }
+            }
+            
+            if (savedSessionId) {
+                sessionId = savedSessionId;
+            }
+            
+            // Create particle effects
+            createParticles();
+        });
+
+        // Notification permission (optional)
+        if ("Notification" in window && Notification.permission === "default") {
+            Notification.requestPermission();
+        }
+
+        // Show notification when bot responds (optional)
+        function showNotification(message) {
+            if ("Notification" in window && Notification.permission === "granted") {
+                new Notification("AutoFlow - Nova mensagem", {
+                    body: message.substring(0, 100),
+                    icon: "/favicon.ico"
+                });
+            }
+        }
+    </script>
+</body>
+</html>
