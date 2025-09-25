@@ -39,6 +39,7 @@ export const useChat = () => {
     };
 
     try {
+      console.log('Sending message to chat API:', webhookPayload);
       const response = await fetch(CHAT_API_URL, {
         method: 'POST',
         headers: {
@@ -47,7 +48,19 @@ export const useChat = () => {
         body: JSON.stringify(webhookPayload),
       });
 
+      console.log('Chat API response status:', response.status, response.ok);
+      
+      if (!response.ok) {
+        console.error('Chat API returned error status:', response.status);
+        addMessage(
+          'Desculpe, ocorreu um erro ao processar sua mensagem. Tente novamente em alguns instantes.',
+          'bot'
+        );
+        return;
+      }
+
       const result = await response.text();
+      console.log('Chat API response:', result);
       
       // Add bot response
       addMessage(
