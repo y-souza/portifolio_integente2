@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { ChatMessage, Agent, WebhookPayload } from '@/types/agent';
 
-const WEBHOOK_URL = 'https://n8n-n8n.hhqray.easypanel.host/webhook/site';
+const CHAT_API_URL = '/api/chat';
 
 export const useChat = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -39,7 +39,7 @@ export const useChat = () => {
     };
 
     try {
-      const response = await fetch(WEBHOOK_URL, {
+      const response = await fetch(CHAT_API_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
